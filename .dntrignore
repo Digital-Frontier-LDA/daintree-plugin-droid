@@ -1,0 +1,7 @@
+# Shipping policy for the .dntr archive (root only, .gitignore syntax; strictly subtractive).
+# The package surface is exactly the manifest and the agent icon (plugin.json,
+# icons/droid.svg); every other authoring file is pruned from the archive.
+README.md
+EVIDENCE.md
+fixtures/
+.dntrignore
