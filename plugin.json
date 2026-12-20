@@ -1,11 +1,20 @@
 {
   "name": "digitalfrontier.droid",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Factory Droid",
   "description": "Registers the Factory Droid CLI as a named, launchable agent in Daintree. Maintained by Digital Frontier. Declarative user-scope candidate: manifest and one icon, no worker code.",
-  "authors": [{ "name": "Digital Frontier", "role": "Maintainer" }],
-  "capabilities": ["agent:register"],
-  "engines": { "daintree": ">=0.50.0" },
+  "authors": [
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
+  ],
+  "capabilities": [
+    "agent:register"
+  ],
+  "engines": {
+    "daintree": ">=0.50.0"
+  },
   "contributes": {
     "agents": [
       {
@@ -14,11 +23,116 @@
         "command": "droid",
         "color": "#3366ff",
         "iconId": "./icons/droid.svg",
-        "packages": { "npm": "droid" },
+        "packages": {
+          "npm": "droid"
+        },
         "initialPromptForm": {
-          "interactive": { "args": ["{prompt}"] },
-          "headless": { "args": ["exec", "{prompt}"], "caveat": "exits-after-reply" }
+          "interactive": {
+            "args": [
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "exec",
+              "{prompt}"
+            ],
+            "caveat": "exits-after-reply"
+          }
         }
+      }
+    ],
+    "recipes": [
+      {
+        "id": "probe",
+        "name": "Factory [droid]: Probe: brownfield DoD state",
+        "showInEmptyState": true,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory droid probe",
+            "command": "harness2-factory probe --only droid",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "local",
+        "name": "Factory [droid]: Local: pack+icon+install+preset+issue",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory droid local",
+            "command": "harness2-factory local --only droid",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "publish",
+        "name": "Factory [droid]: Publish: commit+public+release+catalog",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory droid publish",
+            "command": "harness2-factory public --only droid --allow-public",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "upstream-sync",
+        "name": "Factory [droid]: Upstream-sync: check latest shipped",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory droid upstream-sync",
+            "command": "harness2-factory upstream-sync --only droid",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "brownfield",
+        "name": "Factory [droid]: Brownfield: doc-vs-code survey + beads grooming",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory droid brownfield",
+            "command": "harness2-factory brownfield run --only droid",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "release-loop",
+        "name": "Factory [droid]: Release loop: groom->work->merge->cut->cleanup",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory droid release-loop",
+            "command": "harness2-factory release all --only droid --allow-public",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "name": "Factory [droid]: Fleet report",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory droid report",
+            "command": "harness2-factory report",
+            "exitBehavior": "keep"
+          }
+        ]
       }
     ]
   }
