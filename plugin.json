@@ -1,6 +1,6 @@
 {
   "name": "digitalfrontier.droid",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "displayName": "Factory Droid",
   "description": "Registers the Factory Droid CLI as a named, launchable agent in Daintree. Maintained by Digital Frontier. Declarative user-scope candidate: manifest and one icon, no worker code.",
   "authors": [
